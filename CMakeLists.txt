@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+project(pipeline_inspection_analyzer CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+add_compile_options(-Wall -Wextra -Wno-missing-field-initializers)
+
+add_library(pia src/simulate.cpp src/detect.cpp src/assess.cpp)
+target_include_directories(pia PUBLIC include)
+
+add_executable(pia_cli src/main.cpp)
+target_link_libraries(pia_cli pia)
+set_target_properties(pia_cli PROPERTIES OUTPUT_NAME pia)
+
+enable_testing()
+add_executable(pia_tests tests/tests.cpp)
+target_link_libraries(pia_tests pia)
+add_test(NAME unit COMMAND pia_tests)
