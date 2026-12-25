@@ -1,0 +1,16 @@
+{
+  "runs": 5,
+  "defects": 185,
+  "detected": 185,
+  "detected_depth_ge_40pct": "92/92",
+  "false_calls": 0,
+  "spikes_injected": 1000,
+  "welds_found": "247/247",
+  "depth_within_10pct_wt": 0.886,
+  "depth_mae_pct_wt": 4.9,
+  "length_mae_mm": 2.6,
+  "no_tolerance": {"critical_flaws_called_repair": "3/10", "repair": 20, "schedule": 41},
+  "tolerance_10pct": {"critical_flaws_called_repair": "9/10", "repair": 41, "schedule": 45},
+  "avg_ms_per_600m_run": 307,
+  "million_samples_per_s": 37
+}
